@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Bookmarks</title>
+</head>
+<body>
+    <h2>Bookmarks</h2>
+
+    <form action="/bookmarks/search" method="GET">
+        <input type="text" name="query" placeholder="Search bookmarks..." required>
+        <button type="submit">Search</button>
+    </form>
+
+    <ul>
+        <% bookmarks.forEach(bookmark => { %>
+            <li>
+                <strong><%= bookmark.title %></strong> - 
+                <a href="<%= bookmark.url %>" target="_blank"><%= bookmark.url %></a> 
+                (Added: <%= bookmark.createdAt.toDateString() %>)
+                <form action="/bookmarks/edit/<%= bookmark._id %>" method="POST">
+                    <input type="text" name="title" value="<%= bookmark.title %>" required>
+                    <input type="url" name="url" value="<%= bookmark.url %>" required>
+                    <button type="submit">Edit</button>
+                </form>
+                <form action="/bookmarks/delete/<%= bookmark._id %>" method="POST">
+                    <button type="submit">Delete</button>
+                </form>
+            </li>
+        <% }); %>
+    </ul>
+
+    <div>
+        <% if (page > 1) { %>
+            <a href="/bookmarks?page=<%= page - 1 %>">Previous</a>
+        <% } %>
+
+        <span> Page <%= page %> of <%= totalPages %> </span>
+
+        <% if (page < totalPages) { %>
+            <a href="/bookmarks?page=<%= page + 1 %>">Next</a>
+        <% } %>
+    </div>
+
+    <form action="/bookmarks/add" method="POST">
+        <input type="text" name="title" placeholder="Title" required>
+        <input type="url" name="url" placeholder="URL" required>
+        <button type="submit">Add Bookmark</button>
+    </form>
+
+    <a href="/logout">Logout</a>
+</body>
+</html>
